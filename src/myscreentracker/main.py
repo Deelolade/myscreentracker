@@ -46,8 +46,43 @@
 #     main()
 
 
-from src.myscreentracker.core.monitor import monitor
+# from src.myscreentracker.core.monitor import monitor
+
+
+# if __name__ == "__main__":
+#     monitor()
+
+
+
+import time
+
+from src.myscreentracker.core.tracking_engine import TrackingEngine
+
+
+def main():
+    tracker = TrackingEngine(idle_threshold=10)
+
+    print("ScreenTrack tracking started...")
+
+    try:
+        while True:
+            tracker.update()
+
+            print(tracker.get_usage_summary())
+
+            time.sleep(2)
+
+    except KeyboardInterrupt:
+        print("\nStopping ScreenTrack...")
+
+    finally:
+        tracker.stop()
+
+        print("\nFinal usage summary:")
+
+        for application, duration in tracker.get_usage_summary().items():
+            print(f"{application}: {duration / 60:.2f} minutes")
 
 
 if __name__ == "__main__":
-    monitor()
+    main()
